@@ -20,9 +20,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://clearstep-mocha.vercel.app",
   ),
-  title: "ClearStep — Five free coping and DBT tools in one calm place",
+  title: "ClearStep — Eight free coping, reflection, and DBT tools in one calm place",
   description:
-    "ClearStep is one home for five free tools: Calm Router, Worry Window, Glimmer Journal, Emotion Mapper and DBT Skills Reference. Each card names the approach it is built on — DBT, CBT, polyvagal theory or self-monitoring.",
+    "ClearStep is one home for eight free tools: Calm Router, Worry Window, Glimmer Journal, Tender Hours, Values Homework, Dreamlog, Emotion Mapper and DBT Skills Reference. Each card names the approach it is built on — DBT, CBT, polyvagal theory, self-monitoring or local-first reflection.",
   keywords: [
     "DBT",
     "dialectical behavior therapy",
@@ -36,9 +36,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "ClearStep" }],
   openGraph: {
-    title: "ClearStep — Five free coping and DBT tools in one calm place",
+    title: "ClearStep — Eight free coping, reflection, and DBT tools in one calm place",
     description:
-      "Five free tools for coping in the moment and building skills over time — DBT, CBT and polyvagal-based.",
+      "Eight free tools for coping in the moment and building skills, values, and reflection over time — DBT, CBT and polyvagal-based.",
     siteName: "ClearStep",
     type: "website",
     images: [
@@ -52,9 +52,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ClearStep — Five free coping and DBT tools in one calm place",
+    title: "ClearStep — Eight free coping, reflection, and DBT tools in one calm place",
     description:
-      "Five free tools for coping in the moment and building skills over time.",
+      "Eight free tools for coping in the moment and building skills, values, and reflection over time.",
     images: ["/og-image.png"],
   },
 };

@@ -22,11 +22,17 @@
   --t-glimmer: oklch(0.575 0.085 148);
   --t-ref:     oklch(0.545 0.120 292);
   --t-mapper:  oklch(0.620 0.115 8);
+  --t-tender:  oklch(0.600 0.105 235);
+  --t-values:  oklch(0.620 0.125 350);
+  --t-dream:   oklch(0.600 0.115 320);
   --t-calm-bg:    oklch(0.660 0.130 62 / 12%);
   --t-worry-bg:   oklch(0.575 0.090 188 / 12%);
   --t-glimmer-bg: oklch(0.575 0.085 148 / 12%);
   --t-ref-bg:     oklch(0.545 0.120 292 / 12%);
   --t-mapper-bg:  oklch(0.620 0.115 8 / 12%);
+  --t-tender-bg:  oklch(0.600 0.105 235 / 12%);
+  --t-values-bg:  oklch(0.620 0.125 350 / 12%);
+  --t-dream-bg:   oklch(0.600 0.115 320 / 12%);
 
   --shadow-sm: 0 1px 2px oklch(0.30 0.03 60 / 6%), 0 1px 1px oklch(0.30 0.03 60 / 4%);
   --shadow-md: 0 10px 30px -14px oklch(0.30 0.03 60 / 22%), 0 2px 6px -3px oklch(0.30 0.03 60 / 10%);
@@ -59,11 +65,17 @@ html[data-theme="dark"]{
   --t-glimmer: oklch(0.720 0.085 150);
   --t-ref:     oklch(0.715 0.115 292);
   --t-mapper:  oklch(0.740 0.110 10);
+  --t-tender:  oklch(0.720 0.100 235);
+  --t-values:  oklch(0.740 0.115 350);
+  --t-dream:   oklch(0.720 0.110 320);
   --t-calm-bg:    oklch(0.745 0.125 64 / 16%);
   --t-worry-bg:   oklch(0.700 0.090 186 / 16%);
   --t-glimmer-bg: oklch(0.720 0.085 150 / 16%);
   --t-ref-bg:     oklch(0.715 0.115 292 / 16%);
   --t-mapper-bg:  oklch(0.740 0.110 10 / 16%);
+  --t-tender-bg:  oklch(0.720 0.100 235 / 16%);
+  --t-values-bg:  oklch(0.740 0.115 350 / 16%);
+  --t-dream-bg:   oklch(0.720 0.110 320 / 16%);
 
   --shadow-sm: 0 1px 2px oklch(0 0 0 / 30%);
   --shadow-md: 0 12px 34px -16px oklch(0 0 0 / 60%), 0 2px 8px -4px oklch(0 0 0 / 40%);
@@ -276,16 +288,22 @@ h1 .u-glimmer{ color:var(--t-glimmer); }
 .route[data-tool="glimmer"] .dot{ color:var(--t-glimmer); }
 .route[data-tool="ref"] .dot{ color:var(--t-ref); }
 .route[data-tool="mapper"] .dot{ color:var(--t-mapper); }
-.route[aria-pressed="true"]{
+.route[data-tool="tender"] .dot{ color:var(--t-tender); }
+.route[data-tool="values"] .dot{ color:var(--t-values); }
+.route[data-tool="dream"] .dot{ color:var(--t-dream); }
+.route[data-selected="true"]{
   border-color:currentColor; background:var(--surface);
 }
-.route[data-tool="calm"][aria-pressed="true"]{ color:var(--t-calm); }
-.route[data-tool="worry"][aria-pressed="true"]{ color:var(--t-worry); }
-.route[data-tool="glimmer"][aria-pressed="true"]{ color:var(--t-glimmer); }
-.route[data-tool="ref"][aria-pressed="true"]{ color:var(--t-ref); }
-.route[data-tool="mapper"][aria-pressed="true"]{ color:var(--t-mapper); }
-.route[aria-pressed="true"] .dot{ background:currentColor; opacity:1; }
-.route[aria-pressed="true"] .r-go{ opacity:0; }
+.route[data-tool="calm"][data-selected="true"]{ color:var(--t-calm); }
+.route[data-tool="worry"][data-selected="true"]{ color:var(--t-worry); }
+.route[data-tool="glimmer"][data-selected="true"]{ color:var(--t-glimmer); }
+.route[data-tool="ref"][data-selected="true"]{ color:var(--t-ref); }
+.route[data-tool="mapper"][data-selected="true"]{ color:var(--t-mapper); }
+.route[data-tool="tender"][data-selected="true"]{ color:var(--t-tender); }
+.route[data-tool="values"][data-selected="true"]{ color:var(--t-values); }
+.route[data-tool="dream"][data-selected="true"]{ color:var(--t-dream); }
+.route[data-selected="true"] .dot{ background:currentColor; opacity:1; }
+.route[data-selected="true"] .r-go{ opacity:0; }
 
 .router-out{
   margin-top:16px; padding:16px;
@@ -373,6 +391,9 @@ h1 .u-glimmer{ color:var(--t-glimmer); }
 .card[data-tool="glimmer"]{ --card-accent:var(--t-glimmer); --card-wash:var(--t-glimmer-bg); }
 .card[data-tool="ref"]    { --card-accent:var(--t-ref);     --card-wash:var(--t-ref-bg); }
 .card[data-tool="mapper"] { --card-accent:var(--t-mapper);  --card-wash:var(--t-mapper-bg); }
+.card[data-tool="tender"] { --card-accent:var(--t-tender);  --card-wash:var(--t-tender-bg); }
+.card[data-tool="values"] { --card-accent:var(--t-values);  --card-wash:var(--t-values-bg); }
+.card[data-tool="dream"]  { --card-accent:var(--t-dream);   --card-wash:var(--t-dream-bg); }
 
 .card-top{
   display:flex; align-items:center; justify-content:space-between; gap:12px;

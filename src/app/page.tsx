@@ -20,7 +20,9 @@ type IconName =
   | "sparkle"
   | "trend"
   | "book"
-  | "search";
+  | "search"
+  | "heart"
+  | "clock";
 
 function Icon({ name, className }: { name: IconName; className?: string }) {
   const base = {
@@ -120,6 +122,19 @@ function Icon({ name, className }: { name: IconName; className?: string }) {
           <path d="M3 18.5a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
         </svg>
       );
+    case "heart":
+      return (
+        <svg {...base} {...stroke} strokeWidth={1.6}>
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+        </svg>
+      );
+    case "clock":
+      return (
+        <svg {...base} {...stroke} strokeWidth={1.6}>
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M12 7.5V12l3 2" />
+        </svg>
+      );
     case "search":
       return (
         <svg {...base} {...stroke} strokeWidth={1.8}>
@@ -197,8 +212,50 @@ const TOOLS: Tool[] = [
     sig: "dots",
   },
   {
-    id: "mapper",
+    id: "tender",
     num: "04",
+    when: "Over time",
+    name: "Tender Hours",
+    tag: "Gentle schedule for healing",
+    basis: "Healing activities · daily reflection",
+    desc: "Plan the activities that support healing, track how long they lasted, and reflect on what helped. Tender Hours adds timers, reminders, recurring plans, check-ins, and 14-day insights as an installable PWA.",
+    chips: ["Timers & reminders", "Recurring plans", "14-day insights"],
+    url: "https://tender-hourz.vercel.app/",
+    repo: "https://github.com/sunnyskyess420/Tender-Hours",
+    icon: "clock",
+    sig: "bars",
+  },
+  {
+    id: "values",
+    num: "05",
+    when: "Over time",
+    name: "Values Homework",
+    tag: "Daily values & good-things practice",
+    basis: "DBT values · daily homework",
+    desc: "A four-week practice for noticing three good things, connecting actions to a chosen value, and reviewing what surprised you. Includes diary entries, weekly reviews, therapist summaries, and private browser backups.",
+    chips: ["3 good things", "Weekly review", "Therapist summary"],
+    url: "https://sunnyskyess420.github.io/values-homework/",
+    repo: "https://github.com/sunnyskyess420/values-homework",
+    icon: "heart",
+    sig: "dots",
+  },
+  {
+    id: "dream",
+    num: "06",
+    when: "Over time",
+    name: "Dreamlog",
+    tag: "Private dream journal",
+    basis: "Local-first sleep reflection",
+    desc: "Capture dreams, spot recurring people and symbols, and rewrite stuck nightmares. Dreamlog is a private offline-first journal with pattern views, check-ins, backups, and no account or backend.",
+    chips: ["Pattern spotting", "Rewrite studio", "No account"],
+    url: "https://dreamlog-pi.vercel.app/",
+    repo: "https://github.com/sunnyskyess420/Dreamlog",
+    icon: "moon",
+    sig: "swap",
+  },
+  {
+    id: "mapper",
+    num: "07",
     when: "Over time",
     name: "Emotion Mapper",
     tag: "Log it, then see the pattern",
@@ -212,7 +269,7 @@ const TOOLS: Tool[] = [
   },
   {
     id: "ref",
-    num: "05",
+    num: "08",
     when: "Over time",
     name: "DBT Skills Reference",
     tag: "Search-first skill database",
@@ -235,7 +292,7 @@ const GROUPS: { label: string; hint: string; ids: string[] }[] = [
   {
     label: "Over time",
     hint: "For habits, patterns and looking things up.",
-    ids: ["glimmer", "mapper", "ref"],
+    ids: ["glimmer", "tender", "values", "dream", "mapper", "ref"],
   },
 ];
 
@@ -260,6 +317,27 @@ const ROUTES = [
     title: "Glimmer Journal",
     why: "Glimmer Journal is a short daily check-in that helps your nervous system register safety.",
     url: "https://glimmer-journal.vercel.app/",
+  },
+  {
+    tool: "tender",
+    label: "I want a gentle plan for my day",
+    title: "Tender Hours",
+    why: "Tender Hours helps you plan healing-supportive activities, track time, and reflect on what helped.",
+    url: "https://tender-hourz.vercel.app/",
+  },
+  {
+    tool: "values",
+    label: "I want to practice my values daily",
+    title: "Values Homework",
+    why: "Values Homework turns daily good things, value-based actions, and weekly reviews into a private practice.",
+    url: "https://sunnyskyess420.github.io/values-homework/",
+  },
+  {
+    tool: "dream",
+    label: "I want to understand my dreams",
+    title: "Dreamlog",
+    why: "Dreamlog helps you capture dreams, spot patterns, and rewrite recurring ones — privately on your device.",
+    url: "https://dreamlog-pi.vercel.app/",
   },
   {
     tool: "mapper",
@@ -410,12 +488,16 @@ export default function Home() {
 
   /* restore saved theme */
   useEffect(() => {
+    let frame = 0;
     try {
       const stored = localStorage.getItem("clearstep.theme");
-      if (stored === "dark" || stored === "light") setTheme(stored);
+      if (stored === "dark" || stored === "light") {
+        frame = requestAnimationFrame(() => setTheme(stored));
+      }
     } catch {
       /* storage unavailable */
     }
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   /* apply + persist theme */
@@ -493,13 +575,14 @@ export default function Home() {
                 daily work.
               </h1>
               <p className="lede">
-                Five free tools for the moments you&apos;re overwhelmed, the hours your
-                mind won&apos;t stop, and the slow work of building skills that last.
-                They used to live on separate sites — now they share one home.
+                Eight free tools for the moments you&apos;re overwhelmed, the hours your
+                mind won&apos;t stop, and the slow work of building skills, values, and
+                reflection that last. They used to live on separate sites — now they share
+                one home.
               </p>
               <div className="hero-cta">
                 <a className="btn btn-solid" href="#tools">
-                  Browse all five tools
+                  Browse all eight tools
                   <Icon name="arrow" />
                 </a>
                 <a className="btn btn-quiet" href="#choose">
@@ -537,7 +620,7 @@ export default function Home() {
                     className="route"
                     href={`#tool-${r.tool}`}
                     data-tool={r.tool}
-                    aria-pressed={picked === r.tool}
+                    data-selected={picked === r.tool}
                     onClick={() => setPicked(r.tool)}
                   >
                     <span className="dot" aria-hidden="true" />
@@ -571,12 +654,12 @@ export default function Home() {
           <div className="wrap">
             <div className="sec-head reveal">
               <span className="sec-num">01 — The toolkit</span>
-              <h2>Five tools, covering every kind of moment.</h2>
+              <h2>Eight tools, covering every kind of moment.</h2>
               <p className="sec-lede">
-                Two are there when something is happening right now. Three are for the
-                slower work — the daily habit, the pattern you want to see, and the skill
-                you need to look up. Each card names the approach it&apos;s built on, so
-                you always know.
+                Two are there when something is happening right now. Six are for the
+                slower work — daily habits, values practice, dream reflection, patterns
+                and reference. Each card names the approach it&apos;s built on, so you
+                always know.
               </p>
             </div>
 
@@ -632,7 +715,7 @@ export default function Home() {
                 need.
               </p>
               <p>
-                The tools used to live on five separate sites with five separate front
+                The tools used to live on eight separate sites with eight separate front
                 doors. This page is the answer to a simple question:{" "}
                 <em>where do I start?</em>
               </p>
@@ -679,7 +762,7 @@ export default function Home() {
                 <span className="brand-name">ClearStep</span>
               </a>
               <p>
-                Five free coping and DBT tools for real-life support — in one place.
+                Eight free tools for coping, reflection, and DBT — in one place.
               </p>
             </div>
 
@@ -712,7 +795,7 @@ export default function Home() {
           </div>
 
           <div className="foot-base">
-            <span>Evidence-based: DBT, CBT and polyvagal theory.</span>
+            <span>DBT, CBT, polyvagal theory, and private journaling.</span>
             <span>Free to use, always.</span>
           </div>
         </div>
